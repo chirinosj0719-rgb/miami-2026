@@ -1,0 +1,1019 @@
+/* ══════════════════════════════════════════════════════════════════
+   MIAMI 2026 — Itinerario
+   Estilo Apple / iOS: fondo blanco, mucho aire, esquinas redondeadas,
+   sombras muy sutiles. Diseñado primero para celular vertical (~390px).
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ─── Variables de color y medidas ─────────────────────────────── */
+:root {
+  --azul: #007AFF;              /* acento iOS: links y botones */
+  --azul-suave: rgba(0, 122, 255, .10);
+
+  --texto: #1C1C1E;             /* texto principal */
+  --texto-2: #6E6E73;           /* texto secundario */
+  --texto-3: #A1A1A6;           /* texto terciario / muy tenue */
+
+  --fondo: #FFFFFF;
+  --gris: #F5F5F7;              /* gris muy claro para fondos suaves */
+  --linea: rgba(0, 0, 0, .07);  /* separadores */
+
+  /* Colores por tipo de bloque — suaves, nada saturado */
+  --c-compras: #5856D6;         /* índigo */
+  --c-comida:  #F09000;         /* naranja */
+  --c-turismo: #2FA84F;         /* verde */
+  --c-viaje:   #2AA3BF;         /* turquesa */
+  --c-libre:   #8E8E93;         /* gris */
+
+  --radio: 16px;
+  --radio-chico: 10px;
+  --sombra: 0 1px 2px rgba(0, 0, 0, .04), 0 6px 20px rgba(0, 0, 0, .05);
+  --alto-tabbar: 56px;
+  --transicion: .28s cubic-bezier(.32, .72, 0, 1); /* curva tipo iOS */
+}
+
+/* ─── Base ─────────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--texto);
+  background: var(--fondo);
+  -webkit-font-smoothing: antialiased;
+  /* Evita el rebote horizontal en móvil */
+  overflow-x: hidden;
+}
+
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; }
+
+/* Quita el flash gris al tocar en móvil */
+a, button { -webkit-tap-highlight-color: transparent; }
+
+/* ─── Encabezado fijo ──────────────────────────────────────────── */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, .82);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--linea);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.cabecera-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 20px 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cabecera-texto { min-width: 0; flex: 1; }
+
+.cabecera h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.022em;
+  line-height: 1.15;
+}
+
+.cabecera-sub {
+  font-size: 13px;
+  color: var(--texto-2);
+  letter-spacing: -.01em;
+  margin-top: 2px;
+}
+
+/* Contador de días: "Faltan 8 días" / "Día 3 de 12" */
+.contador {
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--azul);
+  background: var(--azul-suave);
+  padding: 6px 11px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+/* ─── Contenedor de contenido ──────────────────────────────────── */
+.contenido {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 20px 32px;
+  /* Espacio para que la tab bar no tape el final */
+  padding-bottom: calc(var(--alto-tabbar) + env(safe-area-inset-bottom, 0px) + 32px);
+}
+
+/* Animación de entrada al cambiar de pestaña */
+.aparece { animation: aparecer .3s cubic-bezier(.32, .72, 0, 1) both; }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Título de sección dentro de una pestaña */
+.seccion-titulo {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--texto-3);
+  margin: 26px 4px 10px;
+}
+.seccion-titulo:first-child { margin-top: 4px; }
+
+/* ─── Resumen del viaje (arriba de la lista de días) ───────────── */
+.resumen {
+  background: var(--gris);
+  border-radius: var(--radio);
+  padding: 16px 18px;
+  margin-bottom: 22px;
+}
+
+.resumen dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px 14px;
+  font-size: 14px;
+}
+
+.resumen dt {
+  color: var(--texto-2);
+  white-space: nowrap;
+}
+
+.resumen dd {
+  margin: 0;
+  min-width: 0; /* deja que el texto largo corte de línea en vez de desbordar */
+  color: var(--texto);
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+}
+
+/* ─── Tarjeta de día (lista principal) ─────────────────────────── */
+.dia-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: transform .18s var(--transicion), box-shadow .18s ease;
+}
+
+.dia-card:active { transform: scale(.985); }
+
+@media (hover: hover) {
+  .dia-card:hover { box-shadow: 0 2px 6px rgba(0,0,0,.05), 0 10px 30px rgba(0,0,0,.07); }
+}
+
+/* Cuadrito con el número de día, teñido según el tipo de día */
+.dia-num {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  /* --tinte lo pone JS según el tipo de día */
+  color: var(--tinte, var(--azul));
+  background: var(--gris); /* respaldo si el navegador no soporta color-mix */
+  background: color-mix(in srgb, var(--tinte, var(--azul)) 11%, transparent);
+}
+
+.dia-info { display: block; flex: 1; min-width: 0; }
+
+.dia-fila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.dia-fecha {
+  font-size: 13px;
+  color: var(--texto-2);
+  letter-spacing: -.01em;
+}
+
+.dia-foco {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.018em;
+  margin-top: 1px;
+  /* Que no rompa el layout si el texto es largo */
+  overflow-wrap: anywhere;
+}
+
+.dia-zona {
+  display: block;
+  font-size: 13px;
+  color: var(--texto-2);
+  margin-top: 2px;
+}
+
+/* Flecha ">" de la derecha */
+.chevron {
+  flex: none;
+  color: var(--texto-3);
+  font-size: 19px;
+  line-height: 1;
+}
+
+/* Día de hoy: se resalta con un borde azul */
+.dia-card.es-hoy {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px var(--azul-suave), var(--sombra);
+}
+
+/* ─── Chips (etiquetas de color) ───────────────────────────────── */
+.chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 100px;
+  white-space: nowrap;
+  color: var(--tinte, var(--texto-2));
+  background: var(--gris); /* respaldo si el navegador no soporta color-mix */
+  background: color-mix(in srgb, var(--tinte, var(--texto-2)) 11%, transparent);
+}
+
+.chip-hoy {
+  color: #fff;
+  background: var(--azul);
+}
+
+/* ─── Timeline de bloques (detalle de día) ─────────────────────── */
+.timeline {
+  position: relative;
+  padding-left: 26px;
+}
+
+/* La línea vertical que conecta los bloques */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--linea);
+  border-radius: 2px;
+}
+
+.bloque { position: relative; margin-bottom: 12px; }
+
+/* El punto de la línea de tiempo */
+.bloque::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 17px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--tinte, var(--texto-3));
+  box-shadow: 0 0 0 3px var(--fondo);
+}
+
+.bloque-card {
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+  border-left: 3px solid var(--tinte, var(--linea));
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 13px 15px;
+}
+
+.bloque-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.bloque-hora {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto-2);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.01em;
+}
+
+.bloque-actividad {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.018em;
+  overflow-wrap: anywhere;
+}
+
+.bloque-lugar {
+  font-size: 14px;
+  color: var(--texto-2);
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+.bloque-nota {
+  font-size: 13px;
+  color: var(--texto-2);
+  background: var(--gris);
+  border-radius: var(--radio-chico);
+  padding: 8px 10px;
+  margin-top: 9px;
+  line-height: 1.4;
+}
+
+/* Bloques de tiempo libre: más tenues, se ven como un hueco */
+.bloque.tipo-libre .bloque-card {
+  background: var(--gris);
+  border-style: dashed;
+  border-color: rgba(0, 0, 0, .1);
+  border-left-style: dashed;
+  box-shadow: none;
+}
+
+.bloque.tipo-libre .bloque-actividad {
+  font-weight: 500;
+  color: var(--texto-2);
+}
+
+.bloque.tipo-libre::before { opacity: .55; }
+
+/* ─── Botones ──────────────────────────────────────────────────── */
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 11px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 100px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .15s var(--transicion), opacity .15s ease;
+}
+
+.btn:active { transform: scale(.96); opacity: .85; }
+
+/* Botón azul relleno — "Ir" a Google Maps */
+.btn-primario {
+  background: var(--azul);
+  color: #fff;
+}
+
+/* Botón suave gris — acciones secundarias */
+.btn-suave {
+  background: var(--gris);
+  color: var(--texto);
+}
+
+/* Botón suave teñido del color del bloque — "Ver recorrido" */
+.btn-tinte {
+  color: var(--tinte, var(--azul));
+  background: var(--gris); /* respaldo si el navegador no soporta color-mix */
+  background: color-mix(in srgb, var(--tinte, var(--azul)) 11%, transparent);
+}
+
+/* ─── Restaurantes ─────────────────────────────────────────────── */
+.rest-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 13px 15px;
+  margin-bottom: 10px;
+}
+
+.rest-info { flex: 1; min-width: 0; }
+
+.rest-nombre {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.018em;
+}
+
+.rest-que {
+  font-size: 14px;
+  color: var(--texto-2);
+  margin-top: 1px;
+}
+
+.rest-ideal {
+  font-size: 12px;
+  color: var(--c-comida);
+  background: var(--gris); /* respaldo si el navegador no soporta color-mix */
+  background: color-mix(in srgb, var(--c-comida) 11%, transparent);
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 100px;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+/* ─── Apuntes de compras ───────────────────────────────────────── */
+
+/* Las dos cajas de totales (comprado / apuntado) */
+.totales {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.total-caja {
+  border-radius: var(--radio);
+  padding: 14px 16px;
+  background: var(--gris);
+  background: color-mix(in srgb, var(--tinte) 8%, transparent);
+  border: 1px solid var(--linea);
+}
+
+.total-monto {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--tinte);
+}
+
+.total-etiqueta {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--texto-2);
+  margin-top: 2px;
+}
+
+/* Filtro tipo "segmented control" de iOS */
+.segmentado {
+  display: flex;
+  gap: 2px;
+  background: var(--gris);
+  border-radius: 10px;
+  padding: 2px;
+  margin-bottom: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.segmentado::-webkit-scrollbar { display: none; }
+
+.segmento {
+  flex: 1;
+  min-width: fit-content;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  color: var(--texto-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background .18s ease, color .18s ease;
+}
+
+.segmento.activo {
+  background: var(--fondo);
+  color: var(--texto);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .1);
+}
+
+/* Tarjeta de un apunte */
+.apunte {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 11px 13px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: transform .18s var(--transicion);
+}
+
+.apunte:active { transform: scale(.985); }
+
+/* Miniatura de la foto (el fondo lo pone JS con la URL del Blob) */
+.apunte-foto {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+  background: var(--gris);
+  background-size: cover;
+  background-position: center;
+  display: grid;
+  place-items: center;
+  color: var(--texto-3);
+}
+
+.apunte-foto.con-foto svg { display: none; }
+
+.apunte-info { display: block; flex: 1; min-width: 0; }
+
+.apunte-titulo {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+}
+
+.apunte-tienda {
+  display: block;
+  font-size: 13px;
+  color: var(--texto-2);
+  margin-top: 1px;
+  overflow-wrap: anywhere;
+}
+
+.apunte-fila {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+
+.apunte-talla {
+  font-size: 12px;
+  color: var(--texto-2);
+}
+
+.apunte-precio {
+  flex: none;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.aviso-guardado {
+  font-size: 12.5px;
+  color: var(--texto-3);
+  line-height: 1.45;
+  margin-top: 12px;
+  padding: 0 4px;
+}
+
+/* Botón flotante "+" */
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: calc(var(--alto-tabbar) + env(safe-area-inset-bottom, 0px) + 18px);
+  z-index: 25;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: var(--azul);
+  color: #fff;
+  font-size: 30px;
+  font-weight: 300;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 122, 255, .4);
+  transition: transform .18s var(--transicion);
+}
+
+.fab:active { transform: scale(.92); }
+
+/* En pantalla ancha el botón sigue la columna de contenido */
+@media (min-width: 780px) {
+  .fab { right: calc(50vw - 360px + 20px); }
+}
+
+/* ─── Formulario de un apunte ──────────────────────────────────── */
+
+/* Recuadro grande de la foto */
+.foto-grande {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 2px dashed rgba(0, 0, 0, .14);
+  border-radius: var(--radio);
+  background: var(--gris);
+  background-size: cover;
+  background-position: center;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  margin-bottom: 22px;
+  padding: 0;
+  transition: border-color .18s ease;
+}
+
+.foto-grande.con-foto {
+  border-style: solid;
+  border-color: var(--linea);
+}
+
+.foto-grande.con-foto .foto-vacia { display: none; }
+
+.foto-vacia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--texto-3);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.campos { display: grid; gap: 16px; }
+
+.campo-etiqueta {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texto-2);
+  margin-bottom: 6px;
+  letter-spacing: -.01em;
+}
+
+.campo-input {
+  width: 100%;
+  font-family: inherit;
+  font-size: 16px; /* 16px evita que iOS haga zoom al enfocar */
+  color: var(--texto);
+  background: var(--gris);
+  border: 1px solid transparent;
+  border-radius: var(--radio-chico);
+  padding: 11px 13px;
+  transition: border-color .18s ease, background .18s ease;
+  -webkit-appearance: none;
+  appearance: none;
+  resize: vertical;
+}
+
+.campo-input:focus {
+  outline: none;
+  background: var(--fondo);
+  border-color: var(--azul);
+}
+
+.campo-input::placeholder { color: var(--texto-3); }
+
+.campo .segmentado { margin-bottom: 0; }
+
+.btn-ancho { width: 100%; justify-content: center; }
+
+.btn-peligro {
+  background: var(--gris);
+  color: #D70015;
+}
+
+/* ─── Tips ─────────────────────────────────────────────────────── */
+.tip {
+  display: flex;
+  gap: 12px;
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 13px 15px;
+  margin-bottom: 10px;
+  font-size: 15px;
+  letter-spacing: -.012em;
+  line-height: 1.45;
+}
+
+.tip-num {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--azul);
+  background: var(--azul-suave);
+  margin-top: 1px;
+}
+
+/* ─── Recorrido interno de outlet ──────────────────────────────── */
+.recorrido-desc {
+  font-size: 15px;
+  color: var(--texto-2);
+  line-height: 1.5;
+  background: var(--gris);
+  border-radius: var(--radio);
+  padding: 15px 17px;
+  margin-bottom: 22px;
+}
+
+/* Ruta numerada paso a paso */
+.ruta { position: relative; padding-left: 44px; }
+
+.ruta::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  background: var(--linea);
+}
+
+.parada { position: relative; margin-bottom: 12px; }
+
+/* Círculo con el número de parada */
+.parada-num {
+  position: absolute;
+  left: -44px;
+  top: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--c-compras);
+  box-shadow: 0 0 0 4px var(--fondo);
+}
+
+.parada-card {
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 13px 15px;
+}
+
+.parada-zona {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.018em;
+}
+
+.parada-campo {
+  font-size: 14px;
+  margin-top: 8px;
+  line-height: 1.45;
+}
+
+.parada-etiqueta {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--texto-3);
+  margin-bottom: 1px;
+}
+
+.parada-cazar { color: var(--texto); }
+.parada-tiendas { color: var(--texto-2); }
+
+/* ─── Pantallas apiladas (detalle de día / recorrido) ──────────── */
+.pila {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none; /* deja pasar los clics cuando está vacía */
+}
+
+.pantalla {
+  position: absolute;
+  inset: 0;
+  background: var(--fondo);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Entra deslizándose desde la derecha, estilo iOS */
+.pantalla.entrando { animation: entrar var(--transicion) both; }
+.pantalla.saliendo { animation: salir var(--transicion) both; }
+
+@keyframes entrar {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes salir {
+  from { transform: translateX(0); }
+  to   { transform: translateX(100%); }
+}
+
+/* Barra superior de la pantalla, con el botón "atrás" */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(255, 255, 255, .82);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--linea);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.nav-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-atras {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  color: var(--azul);
+  font-size: 17px;
+  letter-spacing: -.02em;
+  padding: 4px 8px 4px 2px;
+  cursor: pointer;
+  transition: opacity .15s ease;
+}
+
+.btn-atras:active { opacity: .5; }
+
+.nav-titulo {
+  flex: 1;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.018em;
+  /* Compensa el ancho del botón atrás para que quede centrado */
+  padding-right: 62px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pantalla-cuerpo {
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 20px 40px;
+  /* La tab bar queda por encima de estas pantallas: hay que dejarle
+     su alto libre abajo, o tapa la última tarjeta y el botón Guardar. */
+  padding-bottom: calc(var(--alto-tabbar) + env(safe-area-inset-bottom, 0px) + 40px);
+}
+
+/* Encabezado grande dentro de una pantalla */
+.pantalla-titulo {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -.026em;
+  line-height: 1.15;
+}
+
+.pantalla-sub {
+  font-size: 15px;
+  color: var(--texto-2);
+  margin-top: 4px;
+  letter-spacing: -.01em;
+}
+
+.pantalla-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0 24px;
+}
+
+/* ─── Barra de pestañas inferior ───────────────────────────────── */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  background: rgba(255, 255, 255, .88);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid var(--linea);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.tab {
+  flex: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 7px 2px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--texto-3);
+  transition: color .18s ease;
+  min-width: 0;
+}
+
+.tab svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+
+.tab-nombre {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: -.005em;
+  white-space: nowrap;
+}
+
+.tab.activa { color: var(--azul); }
+.tab:active { opacity: .6; }
+
+/* ─── Aviso de respaldo ────────────────────────────────────────── */
+.aviso-respaldo {
+  background: #FFF4E0;
+  color: #8A5A00;
+  font-size: 12.5px;
+  line-height: 1.4;
+  padding: 10px 20px;
+  text-align: center;
+  border-bottom: 1px solid rgba(0, 0, 0, .06);
+}
+
+/* ─── Estado de carga / error ──────────────────────────────────── */
+.estado {
+  text-align: center;
+  color: var(--texto-2);
+  padding: 60px 20px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ─── Escritorio: la lista de días en dos columnas ─────────────── */
+@media (min-width: 700px) {
+  .cabecera h1 { font-size: 30px; }
+
+  .dias-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .dias-grid .dia-card { margin-bottom: 0; }
+
+  /* Las pantallas apiladas se centran y no ocupan toda la ventana */
+  .pantalla { box-shadow: -1px 0 30px rgba(0, 0, 0, .06); }
+}
+
+/* ─── Respeta a quien pidió menos animación ────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

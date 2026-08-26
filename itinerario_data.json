@@ -1,0 +1,693 @@
+{
+  "viaje": {
+    "titulo": "Miami 2026",
+    "fechas": "2 al 13 de septiembre de 2026",
+    "fecha_inicio": "2026-09-02",
+    "fecha_fin": "2026-09-13",
+    "grupo": "4 adultos (JuanDiego, pareja, 2 hijos de 18-20) + niña de 6 años",
+    "base": "Coral Springs, Broward, FL",
+    "transporte": "Carro propio (rentado)",
+    "estructura": "3 días de salida (turismo) + 7 de compras. Desayuno siempre en casa.",
+    "estrategia": "Dos pasadas: explorar y apuntar primero, rematar después. Agrupar cada día por zona geográfica.",
+    "ritmo": "Con calma. Lo importante temprano y en los primeros días. Bloques amplios hasta la tarde-noche. Comidas de 1h. Se permiten huecos libres entre actividades."
+  },
+  "dias": [
+    {
+      "n": 1,
+      "fecha": "Mar 2 sep",
+      "fecha_iso": "2026-09-02",
+      "tipo": "llegada",
+      "foco": "Llegar, instalarse, súper",
+      "zona": "Coral Springs",
+      "bloques": [
+        {
+          "hora": "Según vuelo",
+          "actividad": "Llegada + recoger carro",
+          "lugar": "Aeropuerto",
+          "maps": "Fort Lauderdale Airport",
+          "tipo": "viaje"
+        },
+        {
+          "hora": "Tarde",
+          "actividad": "Instalarse + súper",
+          "lugar": "Walmart Coral Springs",
+          "maps": "Walmart Coral Springs FL",
+          "tipo": "viaje"
+        },
+        {
+          "hora": "Noche",
+          "actividad": "Descansar / cena tranquila",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "fecha": "Mié 3 sep",
+      "fecha_iso": "2026-09-03",
+      "tipo": "compras",
+      "foco": "Pasada 1 — tiendas cerca de casa",
+      "zona": "Coral Springs",
+      "bloques": [
+        {
+          "hora": "9:30–12:30",
+          "actividad": "Pasada 1: apuntar marcas y precios",
+          "lugar": "Ross + Marshalls + TJ Maxx",
+          "maps": "Ross Dress for Less Coral Springs",
+          "tipo": "compras",
+          "recorrido": null
+        },
+        {
+          "hora": "12:30–13:30",
+          "actividad": "Almuerzo (1 h)",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        },
+        {
+          "hora": "13:30–16:30",
+          "actividad": "Ver On/Hoka, saldos de marca",
+          "lugar": "Nordstrom Rack + Dick's",
+          "maps": "Nordstrom Rack Coral Springs FL",
+          "tipo": "compras",
+          "recorrido": "NORDSTROM RACK"
+        },
+        {
+          "hora": "16:30–18:00",
+          "actividad": "Hueco libre / descanso",
+          "lugar": "",
+          "maps": "",
+          "tipo": "libre"
+        },
+        {
+          "hora": "18:00 →",
+          "actividad": "Cena / noche libre",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "fecha": "Jue 4 sep",
+      "fecha_iso": "2026-09-04",
+      "tipo": "compras",
+      "foco": "Pasada 1 — Sawgrass (explorar)",
+      "zona": "Sunrise",
+      "bloques": [
+        {
+          "hora": "8:30–9:00",
+          "actividad": "Coupon Book (pasaporte) + mapa",
+          "lugar": "Sawgrass Guest Services",
+          "maps": "Sawgrass Mills Sunrise FL",
+          "tipo": "compras",
+          "recorrido": "SAWGRASS MILLS"
+        },
+        {
+          "hora": "9:00–12:30",
+          "actividad": "Old money + saldos de lujo",
+          "lugar": "Sawgrass — The Oasis",
+          "maps": "Sawgrass Mills Sunrise FL",
+          "tipo": "compras",
+          "recorrido": "SAWGRASS MILLS"
+        },
+        {
+          "hora": "12:30–13:30",
+          "actividad": "Almuerzo (1 h)",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        },
+        {
+          "hora": "13:30–17:30",
+          "actividad": "Nike, Adidas, Tommy, CK + lujo",
+          "lugar": "Sawgrass — Main Mall + Colonnade",
+          "maps": "Sawgrass Mills Sunrise FL",
+          "tipo": "compras",
+          "recorrido": "SAWGRASS MILLS"
+        },
+        {
+          "hora": "Noche",
+          "actividad": "Cena / libre",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "fecha": "Vie 5 sep",
+      "fecha_iso": "2026-09-05",
+      "tipo": "compras",
+      "foco": "Pasada 1 — Dolphin + La Belle",
+      "zona": "Miami",
+      "bloques": [
+        {
+          "hora": "9:30–12:30",
+          "actividad": "Comparar precios vs Sawgrass",
+          "lugar": "Dolphin Mall",
+          "maps": "Dolphin Mall Miami FL",
+          "tipo": "compras",
+          "recorrido": "DOLPHIN MALL"
+        },
+        {
+          "hora": "12:30–13:30",
+          "actividad": "Almuerzo cubano (1 h)",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        },
+        {
+          "hora": "13:45–15:30",
+          "actividad": "Perfumes al por mayor",
+          "lugar": "La Belle Perfumes",
+          "maps": "La Belle Perfumes Miami",
+          "tipo": "compras",
+          "recorrido": null
+        },
+        {
+          "hora": "15:30–17:00",
+          "actividad": "Hueco / opcional Miami Bins",
+          "lugar": "Miami Bins (Hialeah)",
+          "maps": "Miami Bins Hialeah",
+          "tipo": "libre"
+        },
+        {
+          "hora": "Noche",
+          "actividad": "Cena / libre",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "fecha": "Sáb 6 sep",
+      "fecha_iso": "2026-09-06",
+      "tipo": "salida",
+      "foco": "Miami Beach + Wynwood",
+      "zona": "Miami Beach",
+      "bloques": [
+        {
+          "hora": "9:00–12:30",
+          "actividad": "Playa, caminar, fotos",
+          "lugar": "South Beach + Ocean Drive",
+          "maps": "Ocean Drive Miami Beach",
+          "tipo": "turismo",
+          "recorrido": null
+        },
+        {
+          "hora": "12:30–13:30",
+          "actividad": "Almuerzo (1 h)",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        },
+        {
+          "hora": "13:30–15:00",
+          "actividad": "Hueco / playa libre",
+          "lugar": "",
+          "maps": "",
+          "tipo": "libre"
+        },
+        {
+          "hora": "15:00–18:00",
+          "actividad": "Murales + café cubano",
+          "lugar": "Wynwood + Little Havana",
+          "maps": "Wynwood Walls Miami",
+          "tipo": "turismo",
+          "recorrido": null
+        },
+        {
+          "hora": "19:30–21:00",
+          "actividad": "Cena",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "fecha": "Dom 7 sep",
+      "fecha_iso": "2026-09-07",
+      "tipo": "salida",
+      "foco": "Gulfstream + Aventura",
+      "zona": "Hallandale/Aventura",
+      "bloques": [
+        {
+          "hora": "10:00–13:00",
+          "actividad": "Hipódromo, Pegaso, casino",
+          "lugar": "Gulfstream Park",
+          "maps": "Gulfstream Park Hallandale Beach",
+          "tipo": "turismo",
+          "recorrido": null
+        },
+        {
+          "hora": "13:00–14:00",
+          "actividad": "Almuerzo (1 h)",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        },
+        {
+          "hora": "14:15–17:30",
+          "actividad": "Marcas nuevas + probar",
+          "lugar": "Aventura Mall",
+          "maps": "Aventura Mall FL",
+          "tipo": "turismo",
+          "recorrido": "AVENTURA MALL"
+        },
+        {
+          "hora": "17:45–19:15",
+          "actividad": "Tennis de lujo (opcional)",
+          "lugar": "Bal Harbour Shops",
+          "maps": "Bal Harbour Shops FL",
+          "tipo": "turismo",
+          "recorrido": "BAL HARBOUR"
+        },
+        {
+          "hora": "Noche",
+          "actividad": "Cena / libre",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "fecha": "Lun 8 sep",
+      "fecha_iso": "2026-09-08",
+      "tipo": "compras",
+      "foco": "Pasada 2 — Sawgrass (remate)",
+      "zona": "Sunrise",
+      "bloques": [
+        {
+          "hora": "8:30–12:30",
+          "actividad": "COMPRAR en firme con la lista",
+          "lugar": "Sawgrass (Pasada 2)",
+          "maps": "Sawgrass Mills Sunrise FL",
+          "tipo": "compras",
+          "recorrido": "SAWGRASS MILLS"
+        },
+        {
+          "hora": "12:30–13:30",
+          "actividad": "Almuerzo (1 h)",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        },
+        {
+          "hora": "13:30–17:30",
+          "actividad": "Cerrar tallas + Colonnade",
+          "lugar": "Sawgrass (Pasada 2)",
+          "maps": "Sawgrass Mills Sunrise FL",
+          "tipo": "compras",
+          "recorrido": "SAWGRASS MILLS"
+        },
+        {
+          "hora": "Noche",
+          "actividad": "Cena / libre",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "fecha": "Mar 9 sep",
+      "fecha_iso": "2026-09-09",
+      "tipo": "salida",
+      "foco": "Everglades + tienda caleta",
+      "zona": "Everglades / Pompano",
+      "bloques": [
+        {
+          "hora": "8:45–9:30",
+          "actividad": "Viaje a los Everglades (~40 min)",
+          "lugar": "Coral Springs → Weston",
+          "maps": "Sawgrass Recreation Park Weston FL",
+          "tipo": "viaje"
+        },
+        {
+          "hora": "9:30–11:45",
+          "actividad": "Paseo en airboat + caimanes",
+          "lugar": "Everglades — Sawgrass Recreation Park",
+          "maps": "Sawgrass Recreation Park Weston FL",
+          "tipo": "turismo",
+          "nota": "Ir temprano: hace menos calor y se ven más animales. A la niña le va a encantar y a los chicos también."
+        },
+        {
+          "hora": "12:15–13:30",
+          "actividad": "Almuerzo (1 h)",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        },
+        {
+          "hora": "14:15–16:45",
+          "actividad": "Tienda caleta: mercado techado",
+          "lugar": "Festival Marketplace (Pompano Beach)",
+          "maps": "Festival Marketplace Pompano Beach FL",
+          "tipo": "compras",
+          "nota": "350+ puestos con aire acondicionado: perfumes, zapatillas, joyería y souvenirs baratos. Es de local, no de turista. Llevar algo de efectivo y regatear."
+        },
+        {
+          "hora": "Noche",
+          "actividad": "Cena / libre",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "fecha": "Mié 10 sep",
+      "fecha_iso": "2026-09-10",
+      "tipo": "compras",
+      "foco": "Tiendas nuevas cerca + a casa temprano",
+      "zona": "Coral Springs",
+      "bloques": [
+        {
+          "hora": "9:30–11:30",
+          "actividad": "Mall del barrio: tiendas que faltaron",
+          "lugar": "Coral Square Mall",
+          "maps": "Coral Square Mall Coral Springs FL",
+          "tipo": "compras",
+          "nota": "Mall normal, no outlet: Macy's, JCPenney y tiendas de calle. Sirve para lo que no apareció en Sawgrass ni Dolphin."
+        },
+        {
+          "hora": "11:45–12:30",
+          "actividad": "Snacks y cosas gringas para llevar",
+          "lugar": "Trader Joe's",
+          "maps": "Trader Joe's Coral Springs FL",
+          "tipo": "compras",
+          "nota": "Café, dulces y snacks que no hay en Perú. Buen relleno de maleta y regalos baratos."
+        },
+        {
+          "hora": "12:30–13:30",
+          "actividad": "Almuerzo tranquilo (1 h)",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        },
+        {
+          "hora": "14:00 →",
+          "actividad": "En casa: descanso y ordenar compras",
+          "lugar": "Alojamiento",
+          "maps": "",
+          "tipo": "libre",
+          "nota": "Buen momento para revisar la lista y ver qué falta para los días 10 y 11."
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "fecha": "Jue 11 sep",
+      "fecha_iso": "2026-09-11",
+      "tipo": "compras",
+      "foco": "Pasada 2 — flexible + tecnología",
+      "zona": "Coral Springs / comodín",
+      "bloques": [
+        {
+          "hora": "9:30–12:30",
+          "actividad": "Volver al mejor precio visto",
+          "lugar": "Comodín (Dolphin/Rack/Saks)",
+          "maps": "Dolphin Mall Miami FL",
+          "tipo": "compras",
+          "recorrido": null
+        },
+        {
+          "hora": "12:30–13:30",
+          "actividad": "Almuerzo (1 h)",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        },
+        {
+          "hora": "13:30–16:30",
+          "actividad": "Tecnología + cambios",
+          "lugar": "Best Buy + básicos",
+          "maps": "Best Buy Coral Springs FL",
+          "tipo": "compras",
+          "recorrido": null
+        },
+        {
+          "hora": "Tarde-noche",
+          "actividad": "Hueco / recompras libres",
+          "lugar": "",
+          "maps": "",
+          "tipo": "libre"
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "fecha": "Vie 12 sep",
+      "fecha_iso": "2026-09-12",
+      "tipo": "compras",
+      "foco": "Cierre + últimas compras",
+      "zona": "Coral Springs",
+      "bloques": [
+        {
+          "hora": "9:30–12:30",
+          "actividad": "Últimas compras de la lista",
+          "lugar": "Pendientes",
+          "maps": "Coral Springs FL",
+          "tipo": "compras",
+          "recorrido": null
+        },
+        {
+          "hora": "12:30–13:30",
+          "actividad": "Almuerzo (1 h)",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        },
+        {
+          "hora": "14:00–16:30",
+          "actividad": "Empacar y pesar maletas",
+          "lugar": "Alojamiento",
+          "maps": "",
+          "tipo": "compras"
+        },
+        {
+          "hora": "Noche",
+          "actividad": "Última cena del viaje",
+          "lugar": "(ver restaurantes)",
+          "maps": "",
+          "tipo": "comida"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "fecha": "Sáb 13 sep",
+      "fecha_iso": "2026-09-13",
+      "tipo": "regreso",
+      "foco": "Salida al aeropuerto",
+      "zona": "Coral Springs",
+      "bloques": [
+        {
+          "hora": "Según vuelo",
+          "actividad": "Devolver carro, salida",
+          "lugar": "Aeropuerto",
+          "maps": "Fort Lauderdale Airport",
+          "tipo": "viaje"
+        }
+      ]
+    }
+  ],
+  "restaurantes": [
+    {
+      "zona": "Coral Springs",
+      "nombre": "Raising Cane's",
+      "que_es": "Pollo tenders + salsa Cane's",
+      "ideal": "Almuerzo rápido",
+      "maps": "Raising Cane's Tamarac FL"
+    },
+    {
+      "zona": "Coral Springs",
+      "nombre": "Chick-fil-A",
+      "que_es": "Sándwich de pollo + waffle fries",
+      "ideal": "Almuerzo (cierra domingos)",
+      "maps": "Chick-fil-A Coral Springs FL"
+    },
+    {
+      "zona": "Coral Springs",
+      "nombre": "Whataburger",
+      "que_es": "Hamburguesa texana",
+      "ideal": "Almuerzo/cena",
+      "maps": "Whataburger Coral Springs FL"
+    },
+    {
+      "zona": "Coral Springs",
+      "nombre": "Culver's",
+      "que_es": "Butterburgers + frozen custard",
+      "ideal": "Cena",
+      "maps": "Culver's Coral Springs FL"
+    },
+    {
+      "zona": "Coral Springs",
+      "nombre": "Pollo Tropical",
+      "que_es": "Pollo a la brasa (cadena local FL)",
+      "ideal": "Almuerzo",
+      "maps": "Pollo Tropical Coral Springs FL"
+    },
+    {
+      "zona": "Malls / varios",
+      "nombre": "Five Guys",
+      "que_es": "Hamburguesas custom + fries",
+      "ideal": "Almuerzo en mall",
+      "maps": "Five Guys Sawgrass Mills"
+    },
+    {
+      "zona": "Malls / varios",
+      "nombre": "Cheesecake Factory",
+      "que_es": "Menú gigante + cheesecake",
+      "ideal": "Almuerzo sentado",
+      "maps": "Cheesecake Factory Sawgrass Mills"
+    },
+    {
+      "zona": "Malls / varios",
+      "nombre": "Wingstop",
+      "que_es": "Alitas mil sabores",
+      "ideal": "Merienda",
+      "maps": "Wingstop Miami FL"
+    },
+    {
+      "zona": "Miami Beach",
+      "nombre": "Shake Shack",
+      "que_es": "Hamburguesas + shakes (NY)",
+      "ideal": "Almuerzo playa",
+      "maps": "Shake Shack Lincoln Road Miami Beach"
+    },
+    {
+      "zona": "Miami / Wynwood",
+      "nombre": "Comida cubana",
+      "que_es": "Ropa vieja, café cubano",
+      "ideal": "Almuerzo local",
+      "maps": "Cuban restaurant Little Havana Miami"
+    }
+  ],
+  "recorridos": {
+    "SAWGRASS MILLS": {
+      "descripcion": "Outlet más grande de EE.UU. (355+ tiendas). 3 zonas. Guardar mapa de simon.com.",
+      "paradas": [
+        {
+          "orden": 1,
+          "zona": "Guest Services",
+          "tiendas": "Mostrador de info",
+          "cazar": "Coupon Book (pasaporte) + mapa al celular"
+        },
+        {
+          "orden": 2,
+          "zona": "The Oasis (aire libre)",
+          "tiendas": "Nordstrom Rack, Saks OFF 5th, Polo RL, Brooks Brothers",
+          "cazar": "Old money + saldos de lujo (mejor calidad/precio)"
+        },
+        {
+          "orden": 3,
+          "zona": "Main Mall",
+          "tiendas": "Nike, Adidas, New Balance, Tommy, CK, Levi's, Lacoste",
+          "cazar": "Calzado deportivo + premium accesible"
+        },
+        {
+          "orden": 4,
+          "zona": "The Colonnade",
+          "tiendas": "Coach, Tory Burch, Ferragamo, Hugo Boss",
+          "cazar": "Lujo sin logo gritón"
+        }
+      ]
+    },
+    "DOLPHIN MALL": {
+      "descripcion": "Segundo outlet grande de Miami. Alternativa para comparar precios.",
+      "paradas": [
+        {
+          "orden": 1,
+          "zona": "Entrada / Ramblas",
+          "tiendas": "Nike, Adidas, Puma",
+          "cazar": "Comparar calzado vs Sawgrass"
+        },
+        {
+          "orden": 2,
+          "zona": "Moda",
+          "tiendas": "Tommy, CK, Saks OFF 5th, Last Call",
+          "cazar": "Ropa premium en saldo"
+        },
+        {
+          "orden": 3,
+          "zona": "Food / deportes",
+          "tiendas": "Foot Locker, tiendas deportivas",
+          "cazar": "Sneakers de hype"
+        }
+      ]
+    },
+    "AVENTURA MALL": {
+      "descripcion": "Mall premium (NO outlet). Precios de tienda normal. Para ver, probar y comparar.",
+      "paradas": [
+        {
+          "orden": 1,
+          "zona": "Nivel 1-2",
+          "tiendas": "Zara gigante, On, Alo",
+          "cazar": "Ver/probar lo nuevo (precio completo)"
+        },
+        {
+          "orden": 2,
+          "zona": "Anclas",
+          "tiendas": "Nordstrom, Macy's, Bloomingdale's",
+          "cazar": "Variedad y comparación"
+        },
+        {
+          "orden": 3,
+          "zona": "Lujo",
+          "tiendas": "Boutiques designer",
+          "cazar": "Referencia de precio de lujo"
+        }
+      ]
+    },
+    "BAL HARBOUR": {
+      "descripcion": "Zona de lujo (precio completo). Para tennis blancos de lujo que no existen en outlet.",
+      "paradas": [
+        {
+          "orden": 1,
+          "zona": "Planta principal",
+          "tiendas": "Alexander McQueen, Saks, Neiman Marcus",
+          "cazar": "Tennis blancos de lujo (McQueen, Philippe Model, etc.)"
+        }
+      ]
+    },
+    "NORDSTROM RACK": {
+      "descripcion": "Saldos de Nordstrom. Marca nueva y de lujo con 40-70% menos. La joya calidad/precio.",
+      "paradas": [
+        {
+          "orden": 1,
+          "zona": "Zapatos",
+          "tiendas": "On, Hoka, Salomon, diseñador",
+          "cazar": "Marca nueva y de lujo en descuento"
+        },
+        {
+          "orden": 2,
+          "zona": "Clearance (fondo)",
+          "tiendas": "Rebajas profundas",
+          "cazar": "Lo más barato de la tienda"
+        }
+      ]
+    }
+  },
+  "tips": [
+    "El precio de etiqueta NO incluye impuesto (~7% en Broward). Súmalo mentalmente.",
+    "Paga siempre en dólares, no en soles (rechaza la conversión de la tienda).",
+    "Baja las apps de las marcas (Nike, Adidas, Levi's) para cupones al llegar.",
+    "Compara el mismo ítem en 2-3 tiendas antes de rematar (estrategia de dos pasadas).",
+    "Guarda todos los recibos juntos para cambios y aduana.",
+    "Sacar el Coupon Book de turista en Sawgrass y Dolphin (mostrar pasaporte en Guest Services)."
+  ]
+}
