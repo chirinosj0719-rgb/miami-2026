@@ -20,6 +20,10 @@
   var ALMACEN_OK = false;    // ¿este navegador deja guardar apuntes?
   var filtroApuntes = 'todos';
 
+  /* Qué bloques del itinerario ya se hicieron.
+     Forma: { "d3::9:00–12:30::Old money": "hecho" | "saltado" } */
+  var MARCAS = {};
+
   /* Color de acento por tipo de bloque. Las claves son el campo
      "tipo" del JSON; si aparece un tipo nuevo cae en el gris. */
   var COLOR_TIPO = {
@@ -27,7 +31,8 @@
     comida:  'var(--c-comida)',
     turismo: 'var(--c-turismo)',
     viaje:   'var(--c-viaje)',
-    libre:   'var(--c-libre)'
+    libre:   'var(--c-libre)',
+    clase:   'var(--c-clase)'   /* universidad y academia: horario fijo */
   };
 
   /* Etiqueta legible del chip de cada bloque */
@@ -36,7 +41,8 @@
     comida:  'Comida',
     turismo: 'Turismo',
     viaje:   'Viaje',
-    libre:   'Libre'
+    libre:   'Libre',
+    clase:   'Fijo'
   };
 
   /* Color y etiqueta por tipo de día */
@@ -79,7 +85,9 @@
      ══════════════════════════════════════════════════════════════ */
   var Almacen = (function () {
     var NOMBRE_BD = 'miami-2026';
-    var TIENDA = 'apuntes';
+    var TIENDA = 'apuntes';    // los apuntes de compras (foto + precio)
+    var MARCAS = 'estados';    // qué bloques del itinerario ya se hicieron
+    var VERSION_BD = 2;
     var bd = null;
 
     /* Abre (o crea) la base de datos. Se reutiliza la misma conexión.
@@ -94,13 +102,18 @@
       var intento = new Promise(function (ok, falla) {
         if (!window.indexedDB) { falla(new Error('sin-indexeddb')); return; }
         var pedido;
-        try { pedido = indexedDB.open(NOMBRE_BD, 1); }
+        try { pedido = indexedDB.open(NOMBRE_BD, VERSION_BD); }
         catch (e) { falla(e); return; }
 
+        /* Se crean las tiendas que falten. Al subir de versión, esto
+           corre solo y no toca lo que ya estaba guardado. */
         pedido.onupgradeneeded = function () {
           var db = pedido.result;
           if (!db.objectStoreNames.contains(TIENDA)) {
             db.createObjectStore(TIENDA, { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains(MARCAS)) {
+            db.createObjectStore(MARCAS, { keyPath: 'id' });
           }
         };
         pedido.onsuccess = function () { bd = pedido.result; ok(bd); };
@@ -116,11 +129,11 @@
     }
 
     /* Envuelve una transacción en una promesa */
-    function transaccion(modo, accion) {
+    function transaccion(tienda, modo, accion) {
       return abrir().then(function (db) {
         return new Promise(function (ok, falla) {
-          var tx = db.transaction(TIENDA, modo);
-          var pedido = accion(tx.objectStore(TIENDA));
+          var tx = db.transaction(tienda, modo);
+          var pedido = accion(tx.objectStore(tienda));
           tx.oncomplete = function () { ok(pedido && pedido.result); };
           tx.onerror = function () { falla(tx.error); };
           tx.onabort = function () { falla(tx.error); };
@@ -131,16 +144,29 @@
     return {
       /* Devuelve todos los apuntes, del más nuevo al más viejo */
       todos: function () {
-        return transaccion('readonly', function (t) { return t.getAll(); })
+        return transaccion(TIENDA, 'readonly', function (t) { return t.getAll(); })
           .then(function (lista) {
             return (lista || []).sort(function (a, b) { return b.creado - a.creado; });
           });
       },
       guardar: function (item) {
-        return transaccion('readwrite', function (t) { return t.put(item); });
+        return transaccion(TIENDA, 'readwrite', function (t) { return t.put(item); });
       },
       borrar: function (id) {
-        return transaccion('readwrite', function (t) { return t.delete(id); });
+        return transaccion(TIENDA, 'readwrite', function (t) { return t.delete(id); });
+      },
+
+      /* Marcas del itinerario: se guardan todas juntas en un solo
+         registro, porque son pocas y así es una lectura y una escritura. */
+      leerMarcas: function () {
+        return transaccion(MARCAS, 'readonly', function (t) { return t.get('bloques'); })
+          .then(function (reg) { return (reg && reg.mapa) || {}; })
+          .catch(function () { return {}; });
+      },
+      guardarMarcas: function (mapa) {
+        return transaccion(MARCAS, 'readwrite', function (t) {
+          return t.put({ id: 'bloques', mapa: mapa });
+        });
       },
       /* ¿Se puede guardar en este navegador? */
       disponible: function () {
@@ -260,6 +286,37 @@
     });
   }
 
+  /* ─── Marcar bloques como hechos ─────────────────────────────── */
+
+  /* Identifica un bloque de forma estable. Se usa el contenido y no la
+     posición: así, si mueves un bloque de sitio en el JSON, la marca lo
+     sigue. Si le cambias el texto o la hora, la marca se reinicia — que
+     es lo prudente, porque ya no es la misma actividad. */
+  function claveBloque(dia, bloque) {
+    return 'd' + dia.n + '::' + bloque.hora + '::' + bloque.actividad;
+  }
+
+  function marcaDe(dia, bloque) {
+    return MARCAS[claveBloque(dia, bloque)] || '';
+  }
+
+  /* Cuenta cuántos bloques del día se marcaron como hechos */
+  function progresoDia(dia) {
+    var hechos = 0, total = 0;
+    (dia.bloques || []).forEach(function (bl) {
+      total++;
+      if (marcaDe(dia, bl) === 'hecho') hechos++;
+    });
+    return { hechos: hechos, total: total };
+  }
+
+  /* El ciclo al tocar: pendiente -> hecho -> no se hizo -> pendiente */
+  function siguienteMarca(actual) {
+    if (actual === 'hecho') return 'saltado';
+    if (actual === 'saltado') return '';
+    return 'hecho';
+  }
+
   /* Fecha de hoy como "AAAA-MM-DD", en hora local (no UTC), para
      poder compararla con el campo fecha_iso del JSON. */
   function hoyISO() {
@@ -303,6 +360,25 @@
   function botonIr(consulta) {
     return '<a class="btn btn-primario" target="_blank" rel="noopener" href="' +
       esc(urlMaps(consulta)) + '">' + iconoPin() + 'Ir</a>';
+  }
+
+  /* Palomita de la casilla. El círculo y el estado los pinta el CSS
+     según la clase marca-hecho / marca-saltado del bloque. */
+  function iconoCheck() {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" ' +
+      'aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  }
+
+  /* Barra + texto de avance del día ("4 de 8 hechos") */
+  function barraAvance(p) {
+    var pct = p.total ? Math.round((p.hechos / p.total) * 100) : 0;
+    return '<div class="avance-barra"><span style="width:' + pct + '%"></span></div>' +
+           '<span class="avance-texto">' +
+           (p.hechos === p.total && p.total
+             ? '¡Día completo! ' + p.total + ' de ' + p.total
+             : p.hechos + ' de ' + p.total + ' hechos') +
+           '</span>';
   }
 
   function iconoPin() {
@@ -349,7 +425,15 @@
       if (esHoy) html += '<span class="chip chip-hoy">Hoy</span>';
       html +=     '</span>';
       html +=     '<span class="dia-foco">' + esc(dia.foco) + '</span>';
-      if (tiene(dia.zona)) html += '<span class="dia-zona">' + esc(dia.zona) + '</span>';
+
+      /* Debajo del foco: zona y, si ya marcaste algo, el avance del día */
+      var p = progresoDia(dia);
+      var pie = tiene(dia.zona) ? esc(dia.zona) : '';
+      if (p.hechos) {
+        pie += (pie ? ' · ' : '') + '<b class="dia-avance">' +
+               (p.hechos === p.total ? 'completo' : p.hechos + '/' + p.total) + '</b>';
+      }
+      if (pie) html += '<span class="dia-zona">' + pie + '</span>';
       html +=   '</span>';
       html +=   '<span class="chevron" aria-hidden="true">&rsaquo;</span>';
       html += '</button>';
@@ -375,13 +459,25 @@
     if (indice === indiceHoy) html += '<span class="chip chip-hoy">Hoy</span>';
     html += '</div>';
 
+    /* Barra de avance del día: se actualiza al marcar */
+    if (ALMACEN_OK) {
+      var p = progresoDia(dia);
+      html += '<div class="avance" id="avance-dia" data-dia-indice="' + indice + '">' +
+              barraAvance(p) + '</div>';
+    }
+
     html += '<div class="timeline">';
 
     (dia.bloques || []).forEach(function (bloque) {
       var tipo = bloque.tipo || 'libre';
       var color = COLOR_TIPO[tipo] || 'var(--c-libre)';
+      var marca = marcaDe(dia, bloque);
 
-      html += '<article class="bloque tipo-' + esc(tipo) + '" style="--tinte:' + color + '">';
+      html += '<article class="bloque tipo-' + esc(tipo) +
+              (ALMACEN_OK ? ' con-check' : '') +
+              (marca ? ' marca-' + marca : '') +
+              '" style="--tinte:' + color + '"' +
+              ' data-clave="' + esc(claveBloque(dia, bloque)) + '">';
       html +=   '<div class="bloque-card">';
 
       html +=     '<div class="bloque-top">';
@@ -389,7 +485,14 @@
       html +=       chip(NOMBRE_TIPO[tipo] || tipo, color);
       html +=     '</div>';
 
-      html +=     '<h3 class="bloque-actividad">' + esc(bloque.actividad) + '</h3>';
+      /* Casilla para marcar: pendiente / hecho / no se hizo */
+      html +=     '<div class="bloque-linea">';
+      if (ALMACEN_OK) {
+        html +=     '<button class="check" data-marcar="1" ' +
+                    'aria-label="Marcar como hecho">' + iconoCheck() + '</button>';
+      }
+      html +=       '<h3 class="bloque-actividad">' + esc(bloque.actividad) + '</h3>';
+      html +=     '</div>';
 
       /* En los bloques de comida no se incrusta el restaurante: si el
          lugar es el marcador "(ver restaurantes)" se omite y se deja el
@@ -424,6 +527,38 @@
 
     html += '</div>';
     return html;
+  }
+
+  /* Cambia el estado de un bloque y lo refleja al toque.
+
+     Se toca solo el elemento afectado (y el contador del día) en vez de
+     redibujar la pantalla entera: así no se pierde el scroll, que es lo
+     que más molesta cuando vas marcando cosas a mitad del día. */
+  function marcarBloque(articulo) {
+    if (!articulo || !ALMACEN_OK) return;
+
+    var clave = articulo.dataset.clave;
+    var nueva = siguienteMarca(MARCAS[clave] || '');
+
+    if (nueva) MARCAS[clave] = nueva;
+    else delete MARCAS[clave];
+
+    articulo.classList.remove('marca-hecho', 'marca-saltado');
+    if (nueva) articulo.classList.add('marca-' + nueva);
+
+    /* Contador de arriba */
+    var caja = document.getElementById('avance-dia');
+    if (caja) {
+      var dia = DATOS.dias[+caja.dataset.diaIndice];
+      caja.innerHTML = barraAvance(progresoDia(dia));
+    }
+
+    Almacen.guardarMarcas(MARCAS).catch(function () {
+      /* Si no se pudo guardar, al menos que la pantalla no mienta */
+      articulo.classList.remove('marca-hecho', 'marca-saltado');
+      if (nueva) delete MARCAS[clave];
+      alert('No se pudo guardar la marca.');
+    });
   }
 
   /* ─── Vista: recorrido interno de un outlet ──────────────────── */
@@ -845,9 +980,12 @@
     }).join('');
   }
 
-  function irAPestana(id) {
+  /* conservarPila: redibuja la pestaña SIN cerrar lo que esté abierto
+     encima. Se usa al terminar de cargar las marcas: si el usuario ya
+     entró a un día, sería feo cerrárselo en la cara. */
+  function irAPestana(id, conservarPila) {
     pestanaActiva = id;
-    cerrarTodo();          // al cambiar de pestaña se cierran las pantallas abiertas
+    if (!conservarPila) cerrarTodo();
     dibujarTabbar();
 
     var vistas = {
@@ -975,6 +1113,13 @@
       if (btnRec) {
         var clave = btnRec.dataset.recorrido;
         abrir(clave, vistaRecorrido(clave));
+        return;
+      }
+
+      /* Marcar un bloque como hecho / no se hizo */
+      var btnMarcar = e.target.closest('[data-marcar]');
+      if (btnMarcar) {
+        marcarBloque(btnMarcar.closest('[data-clave]'));
         return;
       }
 
@@ -1129,12 +1274,19 @@
             ALMACEN_OK = ok;
             /* Pide que los apuntes no se borren solos (ver hacerPermanente) */
             if (ok) Almacen.hacerPermanente();
-            return ok ? recargarApuntes() : null;
+            if (!ok) return null;
+            /* Apuntes y marcas del itinerario, en paralelo */
+            return Promise.all([
+              recargarApuntes(),
+              Almacen.leerMarcas().then(function (m) { MARCAS = m || {}; })
+            ]);
           })
           .catch(function () { ALMACEN_OK = false; })
           .then(function () {
-            /* Si el usuario ya estaba mirando los apuntes, se redibuja */
-            if (pestanaActiva === 'apuntes') irAPestana('apuntes');
+            /* Ya con las marcas cargadas, se redibuja lo que esté a la
+               vista — sin cerrar la pantalla que el usuario haya abierto
+               mientras tanto. */
+            irAPestana(pestanaActiva, true);
           });
       })
       .catch(function () {

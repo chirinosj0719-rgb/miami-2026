@@ -23,6 +23,7 @@
   --c-turismo: #2FA84F;         /* verde */
   --c-viaje:   #2AA3BF;         /* turquesa */
   --c-libre:   #8E8E93;         /* gris */
+  --c-clase:   #D64550;         /* rojo apagado: horario fijo, no se mueve */
 
   --radio: 16px;
   --radio-chico: 10px;
@@ -326,11 +327,126 @@ a, button { -webkit-tap-highlight-color: transparent; }
   letter-spacing: -.01em;
 }
 
+/* Fila con la casilla y el nombre de la actividad */
+.bloque-linea {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
 .bloque-actividad {
+  flex: 1;
+  min-width: 0;
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -.018em;
   overflow-wrap: anywhere;
+  transition: color .2s ease;
+}
+
+/* ─── Casilla para marcar lo hecho ─────────────────────────────── */
+.check {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  padding: 0;
+  border: 2px solid rgba(0, 0, 0, .18);
+  border-radius: 50%;
+  background: none;
+  color: transparent;      /* la palomita no se ve hasta marcarlo */
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background .18s ease, border-color .18s ease,
+              color .18s ease, transform .18s var(--transicion);
+}
+
+.check svg { width: 14px; height: 14px; }
+
+.check:active { transform: scale(.85); }
+
+/* Hecho: círculo verde con palomita */
+.marca-hecho .check {
+  background: var(--c-turismo);
+  border-color: var(--c-turismo);
+  color: #fff;
+}
+
+/* No se hizo: círculo gris tachado */
+.marca-saltado .check {
+  background: var(--texto-3);
+  border-color: var(--texto-3);
+  color: #fff;
+}
+.marca-saltado .check svg { display: none; }
+.marca-saltado .check::after {
+  content: "";
+  width: 11px;
+  height: 2.4px;
+  border-radius: 2px;
+  background: #fff;
+}
+
+/* La tarjeta marcada se apaga un poco y el texto se tacha */
+.marca-hecho .bloque-card,
+.marca-saltado .bloque-card {
+  opacity: .62;
+}
+
+.marca-hecho .bloque-actividad,
+.marca-saltado .bloque-actividad {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  color: var(--texto-2);
+}
+
+/* El punto de la línea de tiempo también se apaga */
+.marca-hecho::before,
+.marca-saltado::before { opacity: .45; }
+
+/* Lo de abajo se alinea con el texto, no con la casilla.
+   Solo cuando el bloque tiene casilla: si no, iría torcido. */
+.bloque.con-check .bloque-lugar,
+.bloque.con-check .bloque-nota,
+.bloque.con-check .bloque-card .acciones { margin-left: 34px; }
+
+/* ─── Avance del día ───────────────────────────────────────────── */
+.avance {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.avance-barra {
+  flex: 1;
+  height: 6px;
+  border-radius: 100px;
+  background: var(--gris);
+  overflow: hidden;
+}
+
+.avance-barra span {
+  display: block;
+  height: 100%;
+  border-radius: 100px;
+  background: var(--c-turismo);
+  transition: width .35s var(--transicion);
+}
+
+.avance-texto {
+  flex: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--texto-2);
+  letter-spacing: -.01em;
+}
+
+/* El "4/8" en la lista de días */
+.dia-avance {
+  font-weight: 600;
+  color: var(--c-turismo);
 }
 
 .bloque-lugar {

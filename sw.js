@@ -12,7 +12,7 @@
    Eso obliga al celular a bajar todo de nuevo en vez de usar lo viejo.
    ══════════════════════════════════════════════════════════════════ */
 
-const VERSION = 'miami-2026-v1';
+const VERSION = 'miami-2026-v2';
 
 /* Archivos que se guardan al instalar, para que la primera vez sin
    internet ya funcione todo. */
